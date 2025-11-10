@@ -1,0 +1,64 @@
+plugins {
+    alias(libs.plugins.android.application)
+    id 'com.google.gms.google-services'
+}
+
+android {
+    namespace 'com.example.lab6_20210779'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId "com.example.lab6_20210779"
+        minSdk 31
+        targetSdk 36
+        versionCode 1
+        versionName "1.0"
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+}
+
+dependencies {
+    // Firebase (BOM estable)
+    implementation platform('com.google.firebase:firebase-bom:33.5.1')
+    implementation 'com.google.firebase:firebase-auth'
+    implementation 'com.google.firebase:firebase-firestore'
+
+    // FirebaseUI 8 (con SmartLock desactivado)
+    implementation 'com.firebaseui:firebase-ui-auth:8.0.2'
+
+    // FIJAR Play Services Auth para evitar el crash con Credentials API nueva
+    implementation 'com.google.android.gms:play-services-auth:20.7.0'
+
+    // Gráficos
+    implementation 'com.github.PhilJay:MPAndroidChart:v3.1.0'
+
+    // QR
+    implementation 'com.journeyapps:zxing-android-embedded:4.3.0'
+    implementation 'com.google.zxing:core:3.5.3'
+
+    // AndroidX base
+    implementation libs.appcompat
+    implementation libs.material
+    implementation libs.activity
+    implementation libs.constraintlayout
+
+    // (opcional) navigation, no se usa en esta versión
+    implementation libs.navigation.fragment
+    implementation libs.navigation.ui
+
+    testImplementation libs.junit
+    androidTestImplementation libs.ext.junit
+    androidTestImplementation libs.espresso.core
+}

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/nav_vehicles" android:title="Mis Vehículos" android:icon="@drawable/ic_car"/>
+    <item android:id="@+id/nav_records"  android:title="Registros"     android:icon="@drawable/ic_list"/>
+    <item android:id="@+id/nav_summary"  android:title="Resumen"       android:icon="@drawable/ic_chart"/>
+    <item android:id="@+id/nav_logout"   android:title="Salir"          android:icon="@drawable/ic_logout"/>
+</menu>
